@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {defaults,targetInfo,assess} from './buying.mjs';
+const p={...defaults,source:'benchmark',target:0,mode:'automatic'},r=Array.from({length:12},(_,i)=>({date:'2026-11-'+String(i+16).padStart(2,'0'),v:100+i})),t='2026-11-29';
+assert.equal(targetInfo(p,t,r).effective,102.75);
+assert.equal(targetInfo(p,t,r.slice(0,5)).effective,null);
+assert.equal(targetInfo({...p,mode:'hybrid',target:99},t,r).effective,99);
+assert.equal(targetInfo({...p,mode:'disabled',target:999},t,r).effective,null);
+assert.equal(targetInfo({...p,source:'shop'},t,r).effective,null);
+assert.equal(targetInfo({...p,mode:undefined,target:99},t,r).effective,99);
+assert.equal(assess(p,t,r,{v:100,date:'2026-11-27'}).alerts.some(x=>x.includes('meets your target')),true);
+assert.equal(assess(p,t,r,{v:100,date:'2026-11-20'}).alerts.some(x=>x.includes('meets your target')),false);
+console.log('8 target tests passed');
