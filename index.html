@@ -1,1 +1,256 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14241e"><title>Gold Watch 2.0</title><link rel="stylesheet" href="style.css"><body><main><header><div class="brand"><img src="icon.svg" width="48" height="48" alt=""><div><small>MARKET MONITOR / PHASE 7.1</small><h1>Gold Watch <em>2.0</em></h1></div></div><div class="header-actions"><button id="theme" class="icon-button" aria-label="Switch theme" title="Switch theme"></button><button id="customize" class="icon-button" aria-label="Settings" title="Settings"></button></div></header><div class="toolbar"><button id="refresh">Refresh market data</button><label><input id="auto" type="checkbox" checked> Auto refresh</label></div><p id="status" role="status">Loading…</p><nav id="dashboardNav" aria-label="Dashboard sections" role="tablist"></nav><section id="layoutSettings" class="panel" hidden><h2>Dashboard settings</h2><label>Analysis mode <select id="analysisMode"><option value="simple">Simple</option><option value="detailed">Detailed</option></select></label><div id="layoutControls"></div><button id="resetLayout">Reset layout</button> <button id="closeLayout">Back to dashboard</button><p id="layoutStatus" role="status"></p></section><div id="dashboard"><div data-section="overview"><section id="quotes" class="grid"></section></div><div data-section="buying"><section class="panel" id="buying"><h2>Monthly gold buying assistant</h2><p class="muted">Monitor your chosen rate and deadline. No purchase records or automatic transactions.</p><div class="fields"><label>Monthly budget (₹)<input id="buyBudget" type="number" min="1" step="1"></label><label>Purity<select id="buyPurity"><option>22</option><option>24</option><option>18</option></select></label><label>Payment deadline (day, 0 = month end)<input id="buyDeadline" type="number" min="0" max="31"></label><label>Target mode<select id="buyMode"><option value="manual">Manual</option><option value="automatic">Automatic</option><option value="hybrid">Hybrid</option><option value="disabled">Disabled</option></select></label><label>Manual target / hybrid override (₹/g, 0 = none)<input id="buyTarget" type="number" min="0" step="0.01"></label><label>Benchmark dip threshold (%)<input id="buyDip" type="number" min="0.01" max="100" step="0.1"></label><label>Rate source<select id="buySource"><option value="shop">Manual shop rate</option><option value="benchmark">Dharun PM benchmark</option></select></label></div><label><input id="buyAlerts" type="checkbox"> Show in-page alerts</label> <button id="buySave">Save plan</button><p id="buyStatus" role="status"></p><div id="buyCards" class="grid"></div><p id="buyTargetInfo" class="muted"></p><div id="buyNotices" role="status"></div><h3>Price scenarios</h3><div id="buyScenarios" class="grid"></div><h3>Prediction windows</h3><div id="buyWindows" class="grid"></div><p class="muted">Benchmark scenarios are not shop forecasts. Quantity excludes charges and assumes the full payment buys metal. Alerts work only while this page is open; no payment status is tracked. Forecast performance is experimental.</p></section></div><div data-section="conversion"><h2>International conversion vs Indian benchmark</h2><label>Weight <select id="weight"><option>1</option><option selected>8</option><option>10</option></select> grams</label><section id="prices" class="grid"></section><p class="muted">Raw conversion excludes domestic premiums, tax and making charges. Benchmark is not a shop quote. Dates may differ.</p></div><div data-section="history"><section class="panel"><h2>Gold history</h2><label>Range <select id="range"><option value="30">30 days</option><option value="90">90 days</option><option value="365" selected>1 year</option><option value="1827">5 years</option></select></label><p id="historyInfo"></p><canvas id="chart" aria-label="Historical gold closing prices"></canvas></section></div><div data-section="retail"><section class="panel"><h2>Indian benchmark and retail analysis</h2><label>Purity <select id="purity"><option>24</option><option selected>22</option><option>18</option></select>K</label><div id="retail" class="grid"></div><p id="comparisonNote" class="muted"></p><h3>Indian price history</h3><canvas id="indiaChart" aria-label="Indian benchmark history"></canvas><p id="indiaInfo" class="muted"></p><h3>Historical domestic price gap</h3><p id="premium" class="muted"></p><h3>Optional observed retail rates (INR/g, selected purity)</h3><div class="fields"><label>Chennai rate<input id="city" type="number" min="0" step="0.01" placeholder="Unknown"></label><label>Local shop rate<input id="shop" type="number" min="0" step="0.01" placeholder="Unknown"></label><label>Observation date<input id="observed" type="date"></label></div><button id="saveRetail">Save observed rates</button><p id="retailSaved" class="muted"></p><h3>Price impact simulator</h3><div class="fields"><label>Gold movement (%)<input id="goldMove" type="number" value="-1" min="-99" step="0.1"></label><label>USD/INR movement (%)<input id="fxMove" type="number" value="0" min="-99" step="0.1"></label><label>Making charge (%)<input id="making" type="number" min="0" value="0" step="0.1"></label><label>GST (%)<input id="gst" type="number" min="0" value="3" step="0.1"></label></div><div id="scenario" class="grid"></div><p class="muted">Scenario only: assumes full proportional transmission and constant premium. GST and making charges are configurable assumptions; enter pre-tax metal rates. No validated retail forecast yet.</p></section></div><div data-section="forecast"><section class="panel"><h2>Experimental prediction engine</h2><label>Prediction series <select id="forecastSource"><option value="anchored">Indian benchmark scenario (Dharun PM)</option><option value="indirect">Estimated Indian raw conversion</option><option value="fxHistory">USD/INR reference</option><option value="history">XAUS historical USD/oz</option><option value="dharun">Dharun PM benchmark</option><option value="snap">Snapdata benchmark</option></select></label><p id="forecastNote" class="muted"></p><div id="forecastCards" class="grid"></div><h3>Historical and prediction graph</h3><label>History points <select id="forecastRange"><option>30</option><option selected>90</option><option>365</option></select></label><div class="forecast-jumps" aria-label="Jump to forecast horizon"><button type="button" data-horizon="1" disabled>+1 obs</button><button type="button" data-horizon="3" disabled>+3 obs</button><button type="button" data-horizon="7" disabled>+7 obs</button><button type="button" data-horizon="30" disabled>+30 obs</button></div><div class="chart-wrap"><canvas id="forecastGraph" tabindex="0" aria-label="Historical and forecast prices. Use arrow keys to inspect points."></canvas><div id="chartCursor" hidden></div></div><div class="inspect-toolbar"><button id="chartPrev" aria-label="Previous point">‹</button><div id="graphHover" aria-live="polite">Hover or tap the chart to inspect a price.</div><button id="chartNext" aria-label="Next point">›</button></div><p id="graphNote" class="muted"></p><h3>Separate market charts</h3><p class="muted">Gold USD/oz and USD/INR historical references</p><canvas id="goldMini"></canvas><canvas id="fxMini"></canvas><details><summary>Advanced technical indicators</summary><div id="technical" class="grid"></div></details><details><summary>Model comparison (validation / independent test MAPE)</summary><div id="modelDetails" class="grid"></div></details><h3>Prediction outcome tracking</h3><p id="ledgerStatus"></p><div id="ledgerRows" class="grid"></div><h3>Conditional retail impact</h3><p id="retailForecast"></p><h3>Fundamental context</h3><p id="macroContext"></p><p class="muted">Experimental statistical estimates, not trading advice. Horizons are future observations, not guaranteed calendar dates. Historical holdout errors are not probabilities. Fundamental inputs are displayed as context until aligned histories can be validated.</p></section></div><div data-section="intelligence"><section class="panel"><h2>Market intelligence</h2><p id="intelStatus" class="muted"></p><h3>Market pressure signals</h3><div id="marketSignals" class="grid"></div><p class="muted">Directional heuristics only, not combined into a score or forecast. Higher USD/INR supports raw INR conversion, all else equal.</p><h3>US economic readings</h3><div id="macroCards" class="grid"></div><h3>Upcoming economic releases</h3><div id="eventCards" class="grid"></div><p class="muted">Partial calendar from provider metadata; not an official calendar.</p><h3>Gold news</h3><div class="toolbar"><button id="refreshNews">Refresh news</button><label>Topic <select id="newsFilter"><option value="all">All</option><option value="Gold">International gold</option><option value="India">Indian gold</option><option value="Macro">Macro</option></select></label></div><label class="notes-label">Personal market notes<textarea id="marketNotes" rows="3" placeholder="Optional headlines or observations"></textarea></label><button id="saveMarketNotes">Save notes locally</button><p id="notesStatus" role="status"></p><p id="newsRefreshStatus" role="status"></p><p id="newsSources" class="muted"></p><div id="newsCards" class="grid"></div><p class="muted">GDELT English query and headline filter. Seen time is not publication time. Headline direction is a simple rule, not a prediction or full article analysis.</p></section></div><div data-section="indicators"><h2>Market indicators</h2><section id="indicators" class="grid"></section></div></div><div id="settingsTools" hidden><details class="panel" id="developerPanel" open><summary>Developer diagnostics</summary><label><input id="includePlan" type="checkbox"> Include personal buying plan in diagnostic JSON</label> <button id="testReport">Run tests and export JSON</button> <button id="cachedReport">Export current results</button> <button id="chartExport">Save prediction chart PNG</button><p id="testStatus" role="status"></p><p class="muted">Includes raw market responses, normalized series, forecast outputs, chart checks and runtime errors. Includes synthetic checks and rendered buying assistant output. Optional checkbox includes your personal plan and selected rate.</p></details><h2>Data source health</h2><section id="health" class="panel"></section><div class="toolbar"><button id="export">Export cached data</button><label>Import backup <input id="import" type="file" accept="application/json"></label></div></div><p class="muted">Phase 6.2 preview. Forecasts are experimental. Buying assistant uses observed rates and user-defined thresholds. Data is provider-reported, not independently verified.</p></main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14241e">
+<title>Gold Watch 2.1</title>
+<link rel="stylesheet" href="css/style.css">
+
+<body>
+    <main>
+        <header>
+            <div class="brand"><img src="assets/icon.svg" width="48" height="48" alt="">
+                <div><small>INDIAN GOLD MONITOR</small>
+                    <h1>Gold Watch <em>2.1</em></h1>
+                </div>
+            </div>
+            <div class="header-actions"><button id="theme" class="icon-button" aria-label="Switch theme"
+                    title="Switch theme"></button><button id="customize" class="icon-button" aria-label="Settings"
+                    title="Settings"></button></div>
+        </header>
+        <div class="toolbar"><button id="refresh">Refresh market data</button><label><input id="auto" type="checkbox"
+                    checked> Auto refresh</label></div>
+        <noscript>Enable JavaScript to load the dashboard.</noscript><p id="status" role="status">Loading…</p>
+        <nav id="dashboardNav" aria-label="Dashboard sections" role="tablist"></nav>
+        <section id="layoutSettings" class="panel" hidden>
+            <h2>Appearance</h2><button id="appearanceTheme">Switch theme</button><label>Analysis mode <select id="analysisMode">
+                    <option value="simple">Simple</option>
+                    <option value="detailed">Detailed</option>
+                </select></label>
+            <h2>Dashboard customization</h2>
+<div id="layoutControls"></div><button id="resetLayout">Reset layout</button> <button id="closeLayout">Back
+                to dashboard</button>
+            <p id="layoutStatus" role="status"></p>
+        </section>
+        <p id="recover" hidden>All tabs are hidden. <button id="recoverLayout">Customize dashboard</button></p>
+<div id="dashboard" hidden>
+            <div data-section="overview">
+                <h2>Indian gold benchmark</h2><div id="dailyRates" class="grid primary"></div><p id="dailySummary"></p><div id="shortcuts" class="toolbar"></div><h3>International market</h3>
+<section id="quotes" class="grid"></section>
+            </div>
+            <div data-section="buying">
+                <section class="panel" id="buying">
+                    <h2>Monthly gold buying assistant</h2>
+                    <p class="muted">Monitor your chosen rate and deadline. No purchase records or automatic
+                        transactions.</p>
+                    <p id="planSummary" class="summary"></p>
+<div id="buyCards" class="grid"></div>
+                    <p id="buyTargetInfo" class="muted"></p>
+                    <div id="buyNotices" role="status"></div>
+                    <h3>Prediction windows</h3>
+                    <div id="buyWindows" class="grid"></div>
+                    <h3>Price scenarios</h3>
+                    <div id="buyScenarios" class="grid"></div>
+                    <details id="planEditor"><summary>Edit monthly plan</summary><div class="fields"><label>Monthly budget (₹)<input id="buyBudget" type="number" min="1"
+                                step="1"></label><label>Purity<select id="buyPurity">
+                                <option>22</option>
+                                <option>24</option>
+                                <option>18</option>
+                            </select></label><label>Payment deadline (day, 0 = month end)<input id="buyDeadline"
+                                type="number" min="0" max="31"></label><label>Target mode<select id="buyMode">
+                                <option value="manual">Manual</option>
+                                <option value="automatic">Automatic</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="disabled">Disabled</option>
+                            </select></label><label>Manual target / hybrid override (₹/g, 0 = none)<input id="buyTarget"
+                                type="number" min="0" step="0.01"></label><label>Benchmark dip threshold (%)<input
+                                id="buyDip" type="number" min="0.01" max="100" step="0.1"></label><label>Rate
+                            source<select id="buySource">
+                                <option value="shop">Manual shop rate</option>
+                                <option value="benchmark">Indian daily benchmark</option>
+                            </select></label></div><label><input id="buyAlerts" type="checkbox"> Show in-page
+                        alerts</label> <button id="buySave">Save plan</button>
+                    <p id="buyStatus" role="status"></p>
+                    <button id="editShop">Edit manual shop rate</button></details>
+<p class="muted">Benchmark scenarios are not shop forecasts. Quantity excludes charges and assumes
+                        the full payment buys metal. Alerts work only while this page is open; no payment status is
+                        tracked. Forecast performance is experimental.</p>
+                </section>
+            </div>
+            <div data-section="conversion">
+                <h2>International conversion vs Indian benchmark</h2><label>Weight <select id="weight">
+                        <option>1</option>
+                        <option selected>8</option>
+                        <option>10</option>
+                    </select> grams</label>
+                <p id="conversionBasis"></p>
+<section id="prices" class="grid"></section>
+                <p class="muted">Raw INR = USD/oz × USD/INR ÷ 31.1034768 × purity/24 × grams. Raw conversion excludes domestic premiums, tax and making charges. Benchmark is not a
+                    shop quote. Dates may differ.</p>
+            </div>
+            <div data-section="history">
+                <section class="panel">
+                    <h2>International market history</h2><label>Range <select id="range">
+                            <option value="30">30 days</option>
+                            <option value="90">90 days</option>
+                            <option value="365" selected>1 year</option>
+                            <option value="1827">5 years</option>
+                        </select></label>
+                    <p id="historyInfo"></p><canvas
+                        id="goldMini" aria-label="International gold history in USD per troy ounce"></canvas><canvas id="fxMini" aria-label="Dollar history in INR per dollar"></canvas>
+                    <label>Inspect historical observation <input id="historyPoint" type="range" min="0" value="0"></label><p id="historyReadout" aria-live="polite"></p>
+                </section>
+            </div>
+            <div data-section="retail">
+                <section class="panel">
+                    <h2>Indian benchmark and retail analysis</h2><label>Purity <select id="purity">
+                            <option>24</option>
+                            <option selected>22</option>
+                            <option>18</option>
+                        </select>K</label>
+                    <label>Weight <select id="retailWeight"><option>1</option><option>8</option><option>10</option></select> grams</label><div id="retailLead" class="grid primary"></div>
+<div id="retail" class="grid"></div>
+                    <p id="comparisonNote" class="muted"></p>
+                    <h3>Optional observed retail rates (INR/g, selected purity)</h3>
+                    <div class="fields"><label>Chennai rate<input id="city" type="number" min="0" step="0.01"
+                                placeholder="Unknown"></label><label>Local shop rate<input id="shop" type="number"
+                                min="0" step="0.01" placeholder="Unknown"></label><label>Observation date<input
+                                id="observed" type="date"></label></div><button id="saveRetail">Save observed
+                        rates</button>
+                    <p id="retailSaved" class="muted"></p>
+                    <h3>Indian price history</h3><canvas id="indiaChart" aria-label="Indian benchmark history"></canvas>
+                    <p id="indiaInfo" class="muted"></p>
+                    <h3>Historical domestic price gap</h3>
+                    <p id="premium" class="muted"></p>
+                    <details><summary>Price impact simulator</summary>
+
+                    <div class="fields"><label>Gold movement (%)<input id="goldMove" type="number" value="-1" min="-99"
+                                step="0.1"></label><label>USD/INR movement (%)<input id="fxMove" type="number" value="0"
+                                min="-99" step="0.1"></label><label>Making charge (%)<input id="making" type="number"
+                                min="0" value="0" step="0.1"></label><label>GST (%)<input id="gst" type="number" min="0"
+                                value="3" step="0.1"></label></div>
+                    <div id="scenario" class="grid"></div>
+                    <p class="muted">Scenario only: assumes full proportional transmission and constant premium. GST and
+                        making charges are configurable assumptions; enter pre-tax metal rates. No validated retail
+                        forecast yet.</p></details>
+                </section>
+            </div>
+            <div data-section="forecast">
+                <section class="panel">
+                    <h2>Indian gold prediction</h2><label>Prediction series <select id="forecastSource">
+                            <option value="anchored">Indian benchmark scenario (latest Indian reference)</option>
+                            <option value="indirect">Estimated Indian raw conversion</option>
+                            <option value="fxHistory">USD/INR reference</option>
+                            <option value="history">XAUS historical USD/oz</option>
+                            <option value="dharun">Dharun benchmark</option>
+                            <option value="snap">Snapdata benchmark</option>
+                        </select></label>
+                    <label>Purity <select id="forecastPurity"><option>24</option><option>22</option><option>18</option></select>K</label><p id="referencePrice" class="headline"></p>
+<p id="forecastNote" class="muted"></p>
+                    <h3>Historical prices and forecast</h3><label>History points <select id="forecastRange">
+                            <option>30</option>
+                            <option selected>90</option>
+                            <option>365</option>
+                        </select></label>
+                    <div class="chart-wrap"><canvas id="forecastGraph" tabindex="0"
+                            aria-label="Historical and forecast prices. Use arrow keys to inspect points."></canvas>
+                        <div id="chartCursor" hidden></div>
+                    </div>
+                    <div class="forecast-jumps" aria-label="Jump to forecast horizon"><button type="button"
+                            data-horizon="1" disabled>+1 obs</button><button type="button" data-horizon="3" disabled>+3
+                            obs</button><button type="button" data-horizon="7" disabled>+7 obs</button><button
+                            type="button" data-horizon="30" disabled>+30 obs</button></div>
+                    <div class="inspect-toolbar"><button id="chartPrev" aria-label="Previous point">‹</button>
+                        <div id="graphHover" aria-live="polite">Hover or tap the chart to inspect a price.</div><button
+                            id="chartNext" aria-label="Next point">›</button>
+                    </div>
+                    <p id="graphNote" class="muted"></p>
+                    <button id="chartExport">Save prediction chart
+                    PNG</button>
+                <div id="forecastCards" class="grid"></div>
+                    <h3>Conditional retail impact</h3>
+                    <p id="retailForecast"></p>
+                    <details><summary>Advanced technical indicators</summary>
+                        <div id="technical" class="grid"></div>
+                    </details>
+                    <details>
+                        <summary>Model comparison (validation / independent test MAPE)</summary>
+                        <div id="modelDetails" class="grid"></div>
+                    </details>
+                    <details class="advanced"><summary>Forecast outcomes</summary>
+<h3>Prediction outcome tracking</h3>
+                    <p id="ledgerStatus"></p>
+                    <div id="ledgerRows" class="grid"></div>
+                    </details>
+<h3>Fundamental context</h3>
+                    <p id="macroContext"></p>
+                    <p class="muted">Experimental statistical estimates, not trading advice. Horizons are future
+                        observations, not guaranteed calendar dates. Historical holdout errors are not probabilities.
+                        Fundamental inputs are displayed as context until aligned histories can be validated.</p>
+                </section>
+            </div>
+            <div data-section="intelligence">
+                <section class="panel">
+                    <h2>Market intelligence</h2>
+                    <p id="intelStatus" class="muted"></p>
+                    <h3>Gold news</h3>
+                    <div class="toolbar"><button id="refreshNews">Refresh news</button><label>Topic <select
+                                id="newsFilter">
+                                <option value="all">All</option>
+                                <option value="Gold">International gold</option>
+                                <option value="India">Indian gold</option>
+                                <option value="Macro">Macro</option>
+                            </select></label></div><p id="newsRefreshStatus" role="status"></p>
+
+                    <div id="newsCards" class="grid"></div>
+                    <label class="notes-label">Personal market notes<textarea
+                            id="marketNotes" rows="3"
+                            placeholder="Optional headlines or observations"></textarea></label><button
+                        id="saveMarketNotes">Save notes locally</button>
+                    <p id="notesStatus" role="status"></p>
+                    <details><summary>News source health</summary><p id="newsSources"></p></details>
+<p class="muted">GDELT English query and headline filter. Seen time is not publication time.
+                        Headline direction is a simple rule, not a prediction or full article analysis.</p>
+                </section>
+            </div>
+            <div data-section="indicators">
+                <h2>Market indicators</h2>
+                <section id="indicators" class="grid"></section><h3>Market pressure signals</h3>
+                    <div id="marketSignals" class="grid"></div>
+                    <p class="muted">Directional heuristics only, not combined into a score or forecast. Higher USD/INR
+                        supports raw INR conversion, all else equal.</p>
+                    <h3>US economic readings</h3>
+                    <div id="macroCards" class="grid"></div>
+                    <h3>Upcoming economic releases</h3>
+                    <div id="eventCards" class="grid"></div>
+                    <p class="muted">Partial calendar from provider metadata; not an official calendar.</p>
+
+            </div>
+        </div>
+        <div id="settingsTools" hidden>
+            <h2>Data and refresh</h2><label><input id="settingsAuto" type="checkbox"> Automatic refresh while visible</label>
+<h2>Data source health</h2>
+            <section id="health" class="panel"></section>
+            <h2>Backup and restore</h2><p>Includes market data, retail observations, plan, notes, display units and layout. Theme, automatic refresh and forecast ledger stay on this device.</p>
+<div class="toolbar"><button id="export">Export cached data</button><label>Import backup <input id="import"
+                        type="file" accept="application/json"></label></div>
+        <details class="panel" id="developerPanel">
+                <summary>Developer diagnostics</summary><label><input id="includePlan" type="checkbox"> Include personal
+                    buying plan in diagnostic JSON</label> <button id="testReport">Run tests and export JSON</button>
+                <button id="cachedReport">Export current results</button> <p id="testStatus" role="status"></p>
+                <p class="muted">Includes raw market responses, normalized series, forecast outputs, chart checks and
+                    runtime errors. Includes synthetic checks and rendered buying assistant output. Optional checkbox
+                    includes your personal plan and selected rate.</p>
+            </details>
+
+</div>
+        <p class="muted">Gold Watch 2.1. Forecasts are experimental. Buying assistant uses observed rates
+            and user-defined thresholds. Data is provider-reported, not independently verified.</p>
+    </main>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
