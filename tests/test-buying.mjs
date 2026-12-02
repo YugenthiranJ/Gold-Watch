@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {defaults,targetInfo,assess} from './buying.mjs';
+import {defaults,targetInfo,assess} from '../js/buying.mjs';
 const p={...defaults,source:'benchmark',target:0,mode:'automatic'},r=Array.from({length:12},(_,i)=>({date:'2026-11-'+String(i+16).padStart(2,'0'),v:100+i})),t='2026-11-29';
 assert.equal(targetInfo(p,t,r).effective,102.75);
 assert.equal(targetInfo(p,t,r.slice(0,5)).effective,null);

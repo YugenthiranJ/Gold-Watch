@@ -1,0 +1,24 @@
+Gold Watch 2.0 — Phase 7.0 release candidate
+Use Live Server for desktop tests. Service worker requires HTTPS or localhost; LAN HTTP cannot validate offline reload. Deploy contents of this folder to GitHub Pages root, using Settings > Pages > Deploy from a branch. Use HTTPS. No API keys required by current configuration.
+Check all eight tabs, Prediction third, theme, settings, chart touch and resizing, backup export/restore, news refresh, and diagnostic export. Test on phone after HTTPS deployment. For offline test, load online, allow service worker installation, reload online once, then disconnect and reload. Market values must be labelled cached/stale, not live. External API data remains in existing IndexedDB cache. Service worker updates may require closing old tabs and reopening. No background monitoring or push notifications.
+Known limitations: news provider availability, market data accuracy, calendar verification, forecast advantage, actual browser/mobile and offline tests remain unverified. News filter is heuristic. No paid hosting or backend added.
+
+Phase 8 regression commands (run from the application folder)
+node tests/test-buying.mjs
+node tests/test-intelligence.mjs
+node tests/test-intraday.mjs
+node tests/test-intraday-browser.mjs
+
+The browser test uses an isolated Chrome profile, deterministic market data and simulated failed requests. Set CHROME_PATH to the Chrome executable if it differs from the Windows default. The test runs the existing tests/test.mjs against the browser's exported diagnostic JSON. To repeat the model regression with real market data, export a diagnostic from Settings and run node tests/test.mjs followed by its file path.
+
+Gold Watch 2.1 release verification (Node 24 and a local Chrome executable)
+Run node tests/test-buying.mjs, node tests/test-intelligence.mjs and node tests/test-intraday.mjs. Run node tests/test-intraday-browser.mjs from the repository root. Set CHROME_PATH if the executable is outside the default Windows Chrome directory. The integration test starts a loopback server and an isolated headless profile; it uses synthetic market data and checks the model regression against the Phase 8 fixture digest. The viewport suite uses the Chrome DevTools Protocol without an additional dependency.
+
+To reproduce the release diagnostic and screenshots in PowerShell:
+$env:GOLD_DIAGNOSTIC = 'tests/fixtures/GOLD_WATCH_2_1_DIAGNOSTIC.json'
+node tests/test-intraday-browser.mjs
+
+To verify another exported diagnostic:
+node tests/test.mjs PATH_TO_DIAGNOSTIC_JSON
+
+Manual release checks: use a real Android device with TalkBack, software keyboard and safe-area navigation; exercise pinch zoom and touch inspection; check actual provider publication/availability and cache freshness. No publication step is part of the test suite.
