@@ -1,0 +1,1724 @@
+{
+  "generatedAt": "2026-12-04T16:24:34.401Z",
+  "results": [
+    {
+      "provider": "XAUS",
+      "id": "spot",
+      "url": "https://xaus.com/api/v1/spot",
+      "attemptedAt": "2026-12-04T16:23:42.545Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "xau",
+        "spot_usd_oz",
+        "per_gram_usd",
+        "per_kg_usd",
+        "silver_usd_oz",
+        "gold_silver_ratio",
+        "silver_source",
+        "xaut_usd",
+        "paxg_usd",
+        "xaut_gold_ratio",
+        "paxg_gold_ratio",
+        "btc_usd",
+        "btc_gold_oz",
+        "btc_gold_kg",
+        "btc_market_cap_usd",
+        "gold_market_cap_usd",
+        "btc_vs_gold_mcap_pct",
+        "bitcoin_gold_parity_usd",
+        "gold_supply_tonnes",
+        "annual_production_tonnes",
+        "underground_reserves_tonnes",
+        "cb_reserves_tonnes",
+        "cb_top_holder_usa_tonnes",
+        "cb_net_purchases_tonnes",
+        "cb_reserves_pct_supply"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04T16:23:37.741Z",
+      "ageHours": 0.0015144444444444443,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04T16:23:37.741Z",
+          "value": 3759.37,
+          "instrument": "XAU USD/oz",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 648
+    },
+    {
+      "provider": "Gold API",
+      "id": "fallback",
+      "url": "https://api.gold-api.com/price/XAU",
+      "attemptedAt": "2026-12-04T16:23:43.200Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "currency",
+        "currencySymbol",
+        "exchangeRate",
+        "name",
+        "price",
+        "symbol",
+        "updatedAt",
+        "updatedAtReadable"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04T16:23:15Z",
+      "ageHours": 0.008106388888888889,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04T16:23:15Z",
+          "value": 3759.370117,
+          "instrument": "XAU USD",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 983
+    },
+    {
+      "provider": "Frankfurter",
+      "id": "fx",
+      "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR",
+      "attemptedAt": "2026-12-04T16:23:44.184Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "date",
+        "base",
+        "quote",
+        "rate"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.395655,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 92.8,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 173
+    },
+    {
+      "provider": "Frankfurter",
+      "id": "fxHistory",
+      "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR&from=2021-12-04",
+      "attemptedAt": "2026-12-04T16:23:45.691Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "date",
+        "base",
+        "quote",
+        "rate"
+      ],
+      "recordCount": 1827,
+      "distinctDates": 1827,
+      "firstDate": "2021-12-04",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.397728611111113,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-03",
+          "value": 92.81,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 92.8,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 6132
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja999",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=999&days=3650",
+      "attemptedAt": "2026-12-04T16:23:51.832Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.397925555555556,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 12524.2,
+          "instrument": "999",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 12574.7,
+          "instrument": "999",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 12602.5,
+          "instrument": "999",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 12769.5,
+          "instrument": "999",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 700
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja916",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=916&days=3650",
+      "attemptedAt": "2026-12-04T16:23:53.334Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.39820111111111,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 11472.2,
+          "instrument": "916",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 11518.4,
+          "instrument": "916",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 11543.9,
+          "instrument": "916",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 11696.9,
+          "instrument": "916",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 190
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja750",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=750&days=3650",
+      "attemptedAt": "2026-12-04T16:23:54.850Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.398749444444444,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 9393.2,
+          "instrument": "750",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 9431,
+          "instrument": "750",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 9451.9,
+          "instrument": "750",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 9577.1,
+          "instrument": "750",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 648
+    },
+    {
+      "provider": "Snapdata",
+      "id": "india",
+      "url": "https://snapdata.dev/api/v1/gold/in/latest.json",
+      "attemptedAt": "2026-12-04T16:23:55.500Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 3,
+      "distinctDates": 1,
+      "firstDate": "2026-12-02",
+      "observationDate": "2026-12-02",
+      "ageHours": 64.39903083333333,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-02",
+          "value": 11615,
+          "instrument": "XAU.22K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12671,
+          "instrument": "XAU.24K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 1012
+    },
+    {
+      "provider": "Snapdata",
+      "id": "indiaHistory",
+      "url": "https://snapdata.dev/api/v1/gold/in/series/30d.json",
+      "attemptedAt": "2026-12-04T16:23:57.000Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 84,
+      "distinctDates": 28,
+      "firstDate": "2026-10-29",
+      "observationDate": "2026-12-02",
+      "ageHours": 64.39924138888888,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 2,
+      "missingWeekdayExamples": [
+        "2026-11-10",
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-02",
+          "value": 11615,
+          "instrument": "XAU.22K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12671,
+          "instrument": "XAU.24K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 269
+    },
+    {
+      "provider": "Snapdata",
+      "id": "treasury",
+      "url": "https://snapdata.dev/api/v1/rates/world/latest.json",
+      "attemptedAt": "2026-12-04T16:23:58.501Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-11-30",
+      "observationDate": "2026-11-30",
+      "ageHours": 112.39968888888889,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-11-30",
+          "value": 4.93,
+          "instrument": "UST10Y",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 379
+    },
+    {
+      "provider": "XAUS",
+      "id": "history",
+      "url": "https://xaus.com/api/v1/history",
+      "attemptedAt": "2026-12-04T16:23:58.881Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "symbol",
+        "interval",
+        "currency",
+        "unit",
+        "points",
+        "count",
+        "high_52w",
+        "low_52w",
+        "ranges",
+        "return_1y_pct",
+        "return_ytd_pct",
+        "updated_at",
+        "data_state",
+        "source",
+        "price_source",
+        "docs"
+      ],
+      "recordCount": 1258,
+      "distinctDates": 1258,
+      "firstDate": "2021-12-06",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.3998225,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 47,
+      "missingWeekdayExamples": [
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07",
+        "2026-11-26"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-03",
+          "value": 3770.9,
+          "instrument": "XAUUSD",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 3735.4,
+          "instrument": "XAUUSD",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 480
+    },
+    {
+      "provider": "XAUS",
+      "id": "dxy",
+      "url": "https://xaus.com/api/v1/chart?symbol=dxy&range=1y&interval=1d",
+      "attemptedAt": "2026-12-04T16:24:00.383Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "symbol",
+        "label",
+        "range",
+        "interval",
+        "currency",
+        "points",
+        "data_state"
+      ],
+      "recordCount": 252,
+      "distinctDates": 252,
+      "firstDate": "2025-12-04",
+      "observationDate": "2026-12-04T05:00:00.000Z",
+      "ageHours": 11.400216944444445,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 10,
+      "missingWeekdayExamples": [
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07",
+        "2026-11-26"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-03T05:00:00.000Z",
+          "value": 105.04,
+          "instrument": "DXY",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04T05:00:00.000Z",
+          "value": 104.81,
+          "instrument": "DXY",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 399
+    },
+    {
+      "provider": "XAU Daily",
+      "id": "macro",
+      "url": "https://xaudaily.com/readings.en.json?src=gold-watch",
+      "attemptedAt": "2026-12-04T16:24:00.782Z",
+      "runtime": "node",
+      "http": 200,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": "*",
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema",
+        "generated_at",
+        "data_asof",
+        "units",
+        "site",
+        "readings",
+        "meta",
+        "lang"
+      ],
+      "recordCount": 62,
+      "distinctDates": 24,
+      "firstDate": "2023-09",
+      "observationDate": "2026-11",
+      "ageHours": 808.4004783333334,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": null,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-10",
+          "value": 6.52,
+          "instrument": "ppi",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-11",
+          "value": -0.6,
+          "instrument": "nfp",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 941
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsGold",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22gold%20price%22%20OR%20%22gold%20futures%22%20OR%20bullion)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:24:01.735Z",
+      "runtime": "node",
+      "http": null,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": "UND_ERR_CONNECT_TIMEOUT",
+      "validation": "failed",
+      "durationMs": 10088
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsIndia",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(gold%20OR%20bullion)%20(India%20OR%20MCX%20OR%20rupee)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:24:11.833Z",
+      "runtime": "node",
+      "http": null,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": "UND_ERR_CONNECT_TIMEOUT",
+      "validation": "failed",
+      "durationMs": 10518
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsMacro",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22federal%20reserve%22%20OR%20%22treasury%20yields%22%20OR%20%22dollar%20index%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:24:22.352Z",
+      "runtime": "node",
+      "http": 429,
+      "cors": "not tested",
+      "worker": "not tested",
+      "failure": "Error: HTTP 429",
+      "allowOrigin": null,
+      "validation": "failed",
+      "durationMs": 12049
+    }
+  ],
+  "browserResults": [
+    {
+      "provider": "XAUS",
+      "id": "spot",
+      "url": "https://xaus.com/api/v1/spot",
+      "attemptedAt": "2026-12-04T16:24:42.965Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "xau",
+        "spot_usd_oz",
+        "per_gram_usd",
+        "per_kg_usd",
+        "silver_usd_oz",
+        "gold_silver_ratio",
+        "silver_source",
+        "xaut_usd",
+        "paxg_usd",
+        "xaut_gold_ratio",
+        "paxg_gold_ratio",
+        "btc_usd",
+        "btc_gold_oz",
+        "btc_gold_kg",
+        "btc_market_cap_usd",
+        "gold_market_cap_usd",
+        "btc_vs_gold_mcap_pct",
+        "bitcoin_gold_parity_usd",
+        "gold_supply_tonnes",
+        "annual_production_tonnes",
+        "underground_reserves_tonnes",
+        "cb_reserves_tonnes",
+        "cb_top_holder_usa_tonnes",
+        "cb_net_purchases_tonnes",
+        "cb_reserves_pct_supply"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04T16:24:37.456Z",
+      "ageHours": 0.0017291666666666666,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04T16:24:37.456Z",
+          "value": 3755.91,
+          "instrument": "XAU USD/oz",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 716
+    },
+    {
+      "provider": "Gold API",
+      "id": "fallback",
+      "url": "https://api.gold-api.com/price/XAU",
+      "attemptedAt": "2026-12-04T16:24:43.681Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "currency",
+        "currencySymbol",
+        "exchangeRate",
+        "name",
+        "price",
+        "symbol",
+        "updatedAt",
+        "updatedAtReadable"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04T16:24:15Z",
+      "ageHours": 0.008295555555555556,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04T16:24:15Z",
+          "value": 3755.909912,
+          "instrument": "XAU USD",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 1183
+    },
+    {
+      "provider": "Frankfurter",
+      "id": "fx",
+      "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR",
+      "attemptedAt": "2026-12-04T16:24:44.864Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "date",
+        "base",
+        "quote",
+        "rate"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-12-04",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.412739722222224,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 92.8,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 999
+    },
+    {
+      "provider": "Frankfurter",
+      "id": "fxHistory",
+      "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR&from=2021-12-04",
+      "attemptedAt": "2026-12-04T16:24:46.367Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "date",
+        "base",
+        "quote",
+        "rate"
+      ],
+      "recordCount": 1827,
+      "distinctDates": 1827,
+      "firstDate": "2021-12-04",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.414337222222223,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-03",
+          "value": 92.81,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 92.8,
+          "instrument": "USD/INR",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 5247
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja999",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=999&days=3650",
+      "attemptedAt": "2026-12-04T16:24:51.614Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.414636666666667,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 12524.2,
+          "instrument": "999",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 12574.7,
+          "instrument": "999",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 12602.5,
+          "instrument": "999",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 12769.5,
+          "instrument": "999",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 1077
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja916",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=916&days=3650",
+      "attemptedAt": "2026-12-04T16:24:53.117Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.414865,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 11472.2,
+          "instrument": "916",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 11518.4,
+          "instrument": "916",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 11543.9,
+          "instrument": "916",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 11696.9,
+          "instrument": "916",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 398
+    },
+    {
+      "provider": "Dharun",
+      "id": "ibja750",
+      "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=750&days=3650",
+      "attemptedAt": "2026-12-04T16:24:54.618Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "data",
+        "meta"
+      ],
+      "recordCount": 34,
+      "distinctDates": 17,
+      "firstDate": "2026-11-11",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.415241666666667,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 1,
+      "missingWeekdayExamples": [
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-04",
+          "value": 9393.2,
+          "instrument": "750",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 9431,
+          "instrument": "750",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "dec3Comparison": [
+        {
+          "date": "2026-12-03",
+          "value": 9451.9,
+          "instrument": "750",
+          "session": "AM",
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 9577.1,
+          "instrument": "750",
+          "session": "PM",
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 251
+    },
+    {
+      "provider": "Snapdata",
+      "id": "india",
+      "url": "https://snapdata.dev/api/v1/gold/in/latest.json",
+      "attemptedAt": "2026-12-04T16:24:54.870Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 3,
+      "distinctDates": 1,
+      "firstDate": "2026-12-02",
+      "observationDate": "2026-12-02",
+      "ageHours": 64.41545166666667,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-02",
+          "value": 11615,
+          "instrument": "XAU.22K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12671,
+          "instrument": "XAU.24K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 756
+    },
+    {
+      "provider": "Snapdata",
+      "id": "indiaHistory",
+      "url": "https://snapdata.dev/api/v1/gold/in/series/30d.json",
+      "attemptedAt": "2026-12-04T16:24:56.383Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 84,
+      "distinctDates": 28,
+      "firstDate": "2026-10-29",
+      "observationDate": "2026-12-02",
+      "ageHours": 64.41575694444444,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 2,
+      "missingWeekdayExamples": [
+        "2026-11-10",
+        "2026-11-24"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-02",
+          "value": 11615,
+          "instrument": "XAU.22K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12671,
+          "instrument": "XAU.24K",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 342
+    },
+    {
+      "provider": "Snapdata",
+      "id": "treasury",
+      "url": "https://snapdata.dev/api/v1/rates/world/latest.json",
+      "attemptedAt": "2026-12-04T16:24:57.884Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema_version",
+        "generated_at",
+        "dataset",
+        "scope",
+        "resolution",
+        "calendar",
+        "unit",
+        "coverage",
+        "sources",
+        "observations"
+      ],
+      "recordCount": 1,
+      "distinctDates": 1,
+      "firstDate": "2026-11-30",
+      "observationDate": "2026-11-30",
+      "ageHours": 112.41618861111111,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 0,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-11-30",
+          "value": 4.93,
+          "instrument": "UST10Y",
+          "session": null,
+          "status": "provisional",
+          "filled": false
+        }
+      ],
+      "durationMs": 395
+    },
+    {
+      "provider": "XAUS",
+      "id": "history",
+      "url": "https://xaus.com/api/v1/history",
+      "attemptedAt": "2026-12-04T16:24:58.279Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "symbol",
+        "interval",
+        "currency",
+        "unit",
+        "points",
+        "count",
+        "high_52w",
+        "low_52w",
+        "ranges",
+        "return_1y_pct",
+        "return_ytd_pct",
+        "updated_at",
+        "data_state",
+        "source",
+        "price_source",
+        "docs"
+      ],
+      "recordCount": 1258,
+      "distinctDates": 1258,
+      "firstDate": "2021-12-06",
+      "observationDate": "2026-12-04",
+      "ageHours": 16.416229166666668,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 47,
+      "missingWeekdayExamples": [
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07",
+        "2026-11-26"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-03",
+          "value": 3770.9,
+          "instrument": "XAUUSD",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 3735.4,
+          "instrument": "XAUUSD",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 146
+    },
+    {
+      "provider": "XAUS",
+      "id": "dxy",
+      "url": "https://xaus.com/api/v1/chart?symbol=dxy&range=1y&interval=1d",
+      "attemptedAt": "2026-12-04T16:24:59.783Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "symbol",
+        "label",
+        "range",
+        "interval",
+        "currency",
+        "points",
+        "data_state"
+      ],
+      "recordCount": 252,
+      "distinctDates": 252,
+      "firstDate": "2025-12-04",
+      "observationDate": "2026-12-04T05:00:00.000Z",
+      "ageHours": 11.416711944444444,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": 10,
+      "missingWeekdayExamples": [
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07",
+        "2026-11-26"
+      ],
+      "preview": [
+        {
+          "date": "2026-12-03T05:00:00.000Z",
+          "value": 105.04,
+          "instrument": "DXY",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04T05:00:00.000Z",
+          "value": 104.81,
+          "instrument": "DXY",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 380
+    },
+    {
+      "provider": "XAU Daily",
+      "id": "macro",
+      "url": "https://xaudaily.com/readings.en.json?src=gold-watch",
+      "attemptedAt": "2026-12-04T16:25:00.163Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "schema",
+        "generated_at",
+        "data_asof",
+        "units",
+        "site",
+        "readings",
+        "meta",
+        "lang"
+      ],
+      "recordCount": 62,
+      "distinctDates": 24,
+      "firstDate": "2023-09",
+      "observationDate": "2026-11",
+      "ageHours": 808.416955,
+      "duplicates": 0,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": null,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-10",
+          "value": 6.52,
+          "instrument": "ppi",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-11",
+          "value": -0.6,
+          "instrument": "nfp",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 875
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsGold",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22gold%20price%22%20OR%20%22gold%20futures%22%20OR%20bullion)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:25:01.039Z",
+      "runtime": "browser",
+      "http": null,
+      "cors": "indeterminate: network, policy or CORS",
+      "worker": "not tested",
+      "failure": "TypeError: Failed to fetch",
+      "validation": "failed",
+      "durationMs": 12067
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsIndia",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(gold%20OR%20bullion)%20(India%20OR%20MCX%20OR%20rupee)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:25:13.105Z",
+      "runtime": "browser",
+      "http": 200,
+      "cors": "readable",
+      "worker": "not tested",
+      "failure": null,
+      "allowOrigin": null,
+      "validation": "parsed; accuracy unverified",
+      "shape": [
+        "articles"
+      ],
+      "recordCount": 50,
+      "distinctDates": 5,
+      "firstDate": "2026-11-30",
+      "observationDate": "2026-12-04T11:00:00Z",
+      "ageHours": 5.422067222222222,
+      "duplicates": null,
+      "conflicting": 0,
+      "carried": 0,
+      "missingWeekdayCount": null,
+      "missingWeekdayExamples": [],
+      "preview": [
+        {
+          "date": "2026-12-04T11:00:00Z",
+          "value": 1,
+          "instrument": "thehindu.com",
+          "session": null,
+          "status": null,
+          "filled": false
+        },
+        {
+          "date": "2026-12-04T11:00:00Z",
+          "value": 1,
+          "instrument": "news.webindia123.com",
+          "session": null,
+          "status": null,
+          "filled": false
+        }
+      ],
+      "durationMs": 6336
+    },
+    {
+      "provider": "GDELT",
+      "id": "newsMacro",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22federal%20reserve%22%20OR%20%22treasury%20yields%22%20OR%20%22dollar%20index%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc",
+      "attemptedAt": "2026-12-04T16:25:19.618Z",
+      "runtime": "browser",
+      "http": null,
+      "cors": "indeterminate: network, policy or CORS",
+      "worker": "not tested",
+      "failure": "TypeError: Failed to fetch",
+      "validation": "failed",
+      "durationMs": 13722
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "spot",
+      "url": "https://xaus.com/api/v1/spot",
+      "at": "2026-12-04T16:26:50.835Z",
+      "http": 200,
+      "priceSource": "xaus.com",
+      "source": "xaus.com",
+      "state": "fresh",
+      "durationMs": 700
+    },
+    {
+      "id": "history",
+      "url": "https://xaus.com/api/v1/history",
+      "at": "2026-12-04T16:26:51.537Z",
+      "http": 200,
+      "priceSource": "xaus.com",
+      "source": "xaus.com",
+      "state": "fresh",
+      "durationMs": 249
+    },
+    {
+      "id": "india",
+      "url": "https://snapdata.dev/api/v1/gold/in/latest.json",
+      "at": "2026-12-04T16:26:51.786Z",
+      "http": 200,
+      "generatedAt": "2026-12-02T15:30:00Z",
+      "samples": [
+        {
+          "instrument": "XAU.18K",
+          "date": "2026-12-02",
+          "value": 9503,
+          "status": "provisional",
+          "filled_from": null
+        },
+        {
+          "instrument": "XAU.22K",
+          "date": "2026-12-02",
+          "value": 11615,
+          "status": "provisional",
+          "filled_from": null
+        },
+        {
+          "instrument": "XAU.24K",
+          "date": "2026-12-02",
+          "value": 12671,
+          "status": "provisional",
+          "filled_from": null
+        }
+      ],
+      "durationMs": 641
+    },
+    {
+      "id": "macro",
+      "url": "https://xaudaily.com/readings.en.json?src=gold-watch",
+      "at": "2026-12-04T16:26:52.428Z",
+      "http": 200,
+      "generatedAt": "2026-12-05 01:13 JST",
+      "monthly": {
+        "cpi": {
+          "distinctPeriods": 13,
+          "asOf": "2026-09",
+          "source": "East Money economic calendar (datacenter-web API)",
+          "nextPub": null,
+          "estimated": false
+        },
+        "pce": {
+          "distinctPeriods": 13,
+          "asOf": "2026-10",
+          "source": "US BEA · PCEPILFE, monthly (via FRED)",
+          "nextPub": "2026-12-31",
+          "estimated": true
+        },
+        "pceQ": {
+          "distinctPeriods": 13,
+          "asOf": "2026-Q3",
+          "source": "US BEA · NIPA table 2.3.4 (via the DBnomics mirror)"
+        },
+        "nfp": {
+          "distinctPeriods": 10,
+          "asOf": "2026-11",
+          "source": "East Money economic calendar (datacenter-web API)",
+          "nextPub": null,
+          "estimated": false
+        },
+        "ppi": {
+          "distinctPeriods": 13,
+          "asOf": "2026-10",
+          "source": "US BLS · PPI final demand index (WPUFD4, NSA; y/y computed here)"
+        }
+      },
+      "durationMs": 899
+    },
+    {
+      "id": "fedRSS",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "at": "2026-12-04T16:26:53.326Z",
+      "http": 200,
+      "valid": true,
+      "entries": 15,
+      "durationMs": 427
+    },
+    {
+      "id": "blsCalendar",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "at": "2026-12-04T16:26:53.753Z",
+      "http": 200,
+      "valid": true,
+      "entries": 313,
+      "durationMs": 658
+    }
+  ],
+  "authorityComparisons": [
+    {
+      "source": "https://www.ibjarates.com/",
+      "date": "2026-12-03",
+      "unit": "INR per 10g",
+      "rows": [
+        {
+          "purity": "999",
+          "am": 126025,
+          "pm": 127695,
+          "match": true
+        },
+        {
+          "purity": "916",
+          "am": 115439,
+          "pm": 116969,
+          "match": true
+        },
+        {
+          "purity": "750",
+          "am": 94519,
+          "pm": 95771,
+          "match": true
+        }
+      ]
+    },
+    {
+      "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve",
+      "date": "2026-11-30",
+      "instrument": "US 10-year par yield",
+      "official": 4.93,
+      "reported": 4.93
+    },
+    {
+      "source": "https://www.bls.gov/news.release/empsit.nr0.htm",
+      "release": "2026-12-04T13:30:00Z",
+      "referencePeriod": "2026-11",
+      "officialPayrollChange": -6000,
+      "xaudailyInTenThousands": -0.6
+    },
+    {
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "date": "2026-12-04",
+      "ecbCross": 92.97935376354042,
+      "frankfurter": 92.8,
+      "interpretation": "Different fixing/blend; not exact match"
+    }
+  ]
+}

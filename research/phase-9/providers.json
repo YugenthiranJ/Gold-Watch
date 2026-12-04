@@ -1,0 +1,82 @@
+[
+  {
+    "provider": "XAUS",
+    "id": "spot",
+    "url": "https://xaus.com/api/v1/spot"
+  },
+  {
+    "provider": "Gold API",
+    "id": "fallback",
+    "url": "https://api.gold-api.com/price/XAU"
+  },
+  {
+    "provider": "Frankfurter",
+    "id": "fx",
+    "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR"
+  },
+  {
+    "provider": "Frankfurter",
+    "id": "fxHistory",
+    "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR&from=2021-12-04"
+  },
+  {
+    "provider": "Dharun",
+    "id": "ibja999",
+    "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=999&days=3650"
+  },
+  {
+    "provider": "Dharun",
+    "id": "ibja916",
+    "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=916&days=3650"
+  },
+  {
+    "provider": "Dharun",
+    "id": "ibja750",
+    "url": "https://api.dharun.dev/v1/bullion/history?metal=gold&purity=750&days=3650"
+  },
+  {
+    "provider": "Snapdata",
+    "id": "india",
+    "url": "https://snapdata.dev/api/v1/gold/in/latest.json"
+  },
+  {
+    "provider": "Snapdata",
+    "id": "indiaHistory",
+    "url": "https://snapdata.dev/api/v1/gold/in/series/30d.json"
+  },
+  {
+    "provider": "Snapdata",
+    "id": "treasury",
+    "url": "https://snapdata.dev/api/v1/rates/world/latest.json"
+  },
+  {
+    "provider": "XAUS",
+    "id": "history",
+    "url": "https://xaus.com/api/v1/history"
+  },
+  {
+    "provider": "XAUS",
+    "id": "dxy",
+    "url": "https://xaus.com/api/v1/chart?symbol=dxy&range=1y&interval=1d"
+  },
+  {
+    "provider": "XAU Daily",
+    "id": "macro",
+    "url": "https://xaudaily.com/readings.en.json?src=gold-watch"
+  },
+  {
+    "provider": "GDELT",
+    "id": "newsGold",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22gold%20price%22%20OR%20%22gold%20futures%22%20OR%20bullion)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc"
+  },
+  {
+    "provider": "GDELT",
+    "id": "newsIndia",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(gold%20OR%20bullion)%20(India%20OR%20MCX%20OR%20rupee)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc"
+  },
+  {
+    "provider": "GDELT",
+    "id": "newsMacro",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22federal%20reserve%22%20OR%20%22treasury%20yields%22%20OR%20%22dollar%20index%22)%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=50&timespan=7d&sort=datedesc"
+  }
+]
