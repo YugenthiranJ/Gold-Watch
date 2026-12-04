@@ -1,4 +1,4 @@
-import {benchmarks,benchmarkTTL,marketDate,shouldFetch,conditional,project} from '../js/intraday.mjs';
+import {assessObservation,benchmarks,benchmarkTTL,marketDate,shouldFetch,conditional,project} from '../js/intraday.mjs';
 
 export function intradayChecks() {
   const today='2026-12-02', yesterday='2026-12-01';
@@ -27,5 +27,25 @@ export function intradayChecks() {
     weekendRefresh:benchmarkTTL(Date.parse('2026-12-05T06:00Z'))>benchmarkTTL(now)
   };
   for(const k of [18,22,24]) checks['purity'+k]=pick([], [18,22,24].map(p=>({...snap,instrument:'XAU.'+p+'K',value:p*100})),k).daily.at(-1)?.v===k*100;
+  for(const [name,fields,status,train,conflict] of [
+    ['pmFlagOnly',{provisional:true},'provisional',false,false],
+    ['pmFalseFlag',{provisional:false},'final',true,false],
+    ['explicitProvisional',{status:'provisional'},'provisional',false,false],
+    ['explicitFinal',{status:'final'},'final',true,false],
+    ['conflictingFinal',{status:'final',provisional:true},'provisional',false,true],
+    ['conflictingProvisional',{status:'provisional',provisional:false},'provisional',false,true],
+    ['amWithoutStatus',{session:'AM'},'provisional',false,false],
+    ['unknownStatus',{status:'withdrawn'},null,false,false],
+    ['invalidFlag',{provisional:'false'},null,false,false]
+  ]){
+    const decision=assessObservation({...pm,...fields},'Dharun',today);
+    checks[name]=decision.normalizedStatus===status && decision.referenceEligible===!!status &&
+      decision.finalizedTrainingEligible===train && decision.contradictoryMetadata===conflict &&
+      (status!==null||!!decision.rejectionReason);
+  }
+  const provisionalPM={...pm,provisional:true};
+  checks.flaggedReference=pick([previous,am,provisionalPM]).daily.at(-1).status==='provisional';
+  checks.finalReplacement=pick([provisionalPM,{...pm,status:'final',perGram:105}]).daily.at(-1).v===105;
+  checks.snapConflictExcluded=!assessObservation({...snap,status:'final',provisional:true},'Snapdata',today).finalizedTrainingEligible;
   return checks;
 }

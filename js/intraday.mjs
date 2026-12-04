@@ -8,15 +8,50 @@ export function benchmarkTTL(now) {
 export function shouldFetch(now, success, attempt) {
   return !(now-success >= 0 && now-success < benchmarkTTL(now)) && !(now-attempt >= 0 && now-attempt < 10*60000);
 }
-function rank(r) { return (r.session==='PM'?6:r.session==='AM'?3:0)+(r.status==='final'?2:0)+(r.provider==='Dharun'?1:0); }
+// Unknown metadata fails closed. Any explicit provisional evidence wins over finality.
+export function observationStatus(row, provider) {
+  const originalStatus=row.status??null, provisionalFlag=row.provisional??null;
+  const label=typeof originalStatus==='string'?originalStatus.trim().toLowerCase():originalStatus;
+  const recognized=['final','provisional','preliminary'].includes(label);
+  const contradictoryMetadata=recognized && typeof provisionalFlag==='boolean' &&
+    (label==='final')===provisionalFlag;
+  let status=null, statusReason='unknown status metadata', inferredStatus=false;
+  if ((originalStatus===null || recognized) && (provisionalFlag===null || typeof provisionalFlag==='boolean')) {
+    if(provisionalFlag===true || recognized){
+      status=provisionalFlag===true && label!=='preliminary'?'provisional':label;
+      statusReason=contradictoryMetadata?'conflict resolved as provisional':provisionalFlag===true?'explicit provisional flag':'provider status';
+    } else if(provider==='Dharun' && ['AM','PM'].includes(row.session)){
+      status=row.session==='PM'?'final':'provisional';
+      inferredStatus=true;
+      statusReason='Dharun session fallback';
+    }
+  }
+  return {originalStatus,provisionalFlag,normalizedStatus:status,status,statusReason,inferredStatus,contradictoryMetadata};
+}
+export function assessObservation(row,provider,today){
+  const metadata=observationStatus(row,provider),date=row.date;
+  const value=provider==='Dharun'?row.perGram:row.value;
+  let rejectionReason=null;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)rejectionReason='invalid date';
+  else if(date>today)rejectionReason='future observation';
+  else if(!weekday(date)||row.is_trading_day===false)rejectionReason='non-trading day';
+  else if(row.filled_from)rejectionReason='carried forward';
+  else if(!Number.isFinite(value)||value<=0)rejectionReason='invalid price';
+  else if(provider==='Dharun'&&!['AM','PM'].includes(row.session))rejectionReason='unknown session';
+  else if(!metadata.status)rejectionReason=metadata.statusReason;
+  const referenceEligible=rejectionReason===null;
+  const trainingRejectionReason=rejectionReason || (metadata.status!=='final'?'non-final observation':
+    provider==='Dharun'&&row.session!=='PM'?'PM training series':
+    provider==='Snapdata'&&row.is_trading_day!==true?'unconfirmed trading day':null);
+  return {...metadata,referenceEligible,finalizedTrainingEligible:trainingRejectionReason===null,rejectionReason,trainingRejectionReason};
+}
+function rank(r) { return (r.session==='PM'?8:r.session==='AM'?4:0)+(r.status==='final'?2:0)+(r.provider==='Dharun'?1:0); }
 export function benchmarks(k, dharun, snap, today=marketDate()) {
   const candidates=[];
   function add(r, provider, key, v) {
     const date=r.date, session=r.session||'Unspecified';
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>today||!weekday(date)||!Number.isFinite(v)||v<=0||r.filled_from||r.is_trading_day===false)return;
-    const status=r.status??(provider==='Dharun'?(session==='PM'?'final':'provisional'):null);
-    if(!['final','provisional','preliminary'].includes(status))return;
-    candidates.push({date,v,provider,key,session,status,inferredStatus:r.status==null});
+    const assessment=assessObservation(r,provider,today);
+    if(assessment.referenceEligible)candidates.push({date,v,provider,key,session,purity:k,...assessment});
   }
   for(const r of dharun)if(['AM','PM'].includes(r.session))add(r,'Dharun','ibja'+k,r.perGram);
   for(const [key,rows] of snap)for(const r of rows)if(r.instrument==='XAU.'+k+'K')add(r,'Snapdata',key,r.value);

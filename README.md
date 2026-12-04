@@ -1,4 +1,4 @@
-Gold Watch 2.1
+Gold Watch 2.1.1
 
 Open this directory with a local static web server, then open index.html through localhost. The application runs entirely in the browser. HTTPS or localhost enables the service worker. The same files can be hosted under a GitHub Pages project path. No build, credentials or paid API is required.
 

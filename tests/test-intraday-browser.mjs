@@ -29,6 +29,7 @@ async function browserChecks(){
   verify(seriesContext('snap',22).training.at(-1).date==='2026-12-01','Snapdata training cutoff');
   $('forecastSource').value='anchored';
   verify($('dashboardNav').children.length===8,'tab count');
+  const metadataChecks={};
   for(const [k,purity] of [[18,'750'],[22,'916'],[24,'999']]){
     const rates=dates.map((date,i)=>({date,session:'PM',perGram:k*400+i,rupees:10*(k*400+i)}));
     const today='2026-12-02';
@@ -39,10 +40,17 @@ async function browserChecks(){
     rates.pop();
     changeUnits('purity',k);
     settings.buying={...defaults,purity:k,source:'benchmark'};
-    for(const session of ['AM','PM']){
-      if(session==='PM')rates.push({date:today,session,perGram:k*501,rupees:k*5010});
+    for(const stage of ['AM','provisional PM','final PM']){
+      const session=stage==='AM'?'AM':'PM';
+      if(stage==='final PM')rates.pop();
+      if(session==='PM')rates.push({date:today,session,perGram:k*501,rupees:k*5010,provisional:stage==='provisional PM'});
       contexts.clear();renderForecast();renderBuying();
       const origin=graphPoints.findLast(p=>!p.h);
+      const reference=seriesContext('anchored',k).reference;
+      const expected=stage==='final PM'?'final':'provisional';
+      verify(origin.status===expected&&buyingSnapshot.quote.status===expected,'normalized reference status');
+      verify(forecastRows('dharun',k).at(-1).date===(stage==='final PM'?today:dates.at(-1)),'training cutoff by status');
+      verify($('forecastCards').textContent.includes(money(graphPoints.find(p=>p.h===1).value)),'forecast card point');
       verify(origin.date===today&&origin.session===session&&origin.value===buyingSnapshot.quote.v,'daily reference');
       verify(graphPoints.filter(p=>p.date===today).length===1,'duplicate date');
       verify(buyingSnapshot.assessment.outlook.length===4,'horizons');
@@ -50,12 +58,13 @@ async function browserChecks(){
         const f=buyingSnapshot.assessment.outlook.find(f=>f.h===p.h);
         verify(p.value===f.value&&p.low===f.low&&p.high===f.high&&p.date===f.date,'outlook mismatch');
       }
+      metadataChecks[k+'K '+stage+' reference, training and outlook']='pass';
     }
     const prior=cache['ibja'+k];
     await fetchOne('ibja'+k,true);
     verify(prior===cache['ibja'+k]&&health['ibja'+k].startsWith('Failed'),'retain cache on failure');
   }
-  const uiChecks={};
+  const uiChecks={...metadataChecks};
   const check=(name,valid)=>{verify(valid,name);uiChecks[name]='pass'};
   window.fixtureLayout=async({theme,mode,width,dpr})=>{
     if(settings.theme!==theme)$('theme').click();
@@ -95,7 +104,7 @@ async function browserChecks(){
   check('branding',document.querySelector('.brand img').naturalWidth>0);
   check('sectionNesting',Object.keys(sections).every(id=>$('section-'+id).parentElement===$('dashboard')));
   const manifest=await (await sendResult('manifest.json')).json();
-  check('manifest',manifest.name==='Gold Watch 2.1'&&manifest.scope==='./'&&manifest.start_url==='./');
+  check('manifest',manifest.name==='Gold Watch 2.1.1'&&manifest.scope==='./'&&manifest.start_url==='./');
   for(const icon of manifest.icons){const im=new Image();im.src=icon.src;await im.decode();check(icon.src,im.naturalWidth+'x'+im.naturalHeight===icon.sizes)}
   const noRequests=window.fixtureFetchCount;for(const id of Object.keys(sections))selectTab(id);check('switchWithoutFetch',noRequests===window.fixtureFetchCount);
   selectTab('forecast');
@@ -135,20 +144,20 @@ async function browserChecks(){
   async function loadPage(url){await new Promise(resolve=>{frame.onload=resolve;frame.src=url;document.body.append(frame)})}
   async function until(test){for(let i=0;i<120;i++){if(await test())return;await new Promise(r=>setTimeout(r,50))}throw Error('Release transition timed out '+test+' · '+JSON.stringify(await caches.keys()))}
   await loadPage('/project/');await frame.contentWindow.navigator.serviceWorker.ready;
-  await until(async()=> (await caches.keys()).includes('gold-watch-shell-8'));
+  await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.1-layout'));
   await until(async()=>{const reg=await navigator.serviceWorker.getRegistration('/project/');return reg?.scope.endsWith('/project/')&&reg.active?.state==='activated'});await sendResult('/release-upgrade');
   const registration=await navigator.serviceWorker.getRegistration('/project/');await registration.update();
-  await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.1-layout')&&(await caches.open('gold-watch-shell-2.1-layout')).match('/project/index.html'));
+  await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.1.1')&&(await caches.open('gold-watch-shell-2.1.1')).match('/project/index.html'));
   await loadPage('about:blank');
-  await until(async()=>!(await caches.keys()).includes('gold-watch-shell-8'));
+  await until(async()=>!(await caches.keys()).includes('gold-watch-shell-2.1-layout'));
   check('workerUpgrade',true);
-  const shell=await caches.open('gold-watch-shell-2.1-layout');
+  const shell=await caches.open('gold-watch-shell-2.1.1');
   const cachedAssets=(await shell.keys()).filter(r=>new URL(r.url).pathname.startsWith('/project/'));
   check('precacheAssets',['','index.html','css/style.css','js/app.js','js/prediction.js','js/intraday.mjs','tests/intraday-checks.mjs','js/buying.mjs','js/intelligence.mjs','js/layout.mjs','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','manifest.json'].every(asset=>cachedAssets.some(r=>new URL(r.url).pathname==='/project/'+asset))&&(await Promise.all(cachedAssets.map(r=>shell.match(r)))).every(response=>response.ok));
   await loadPage('/project/');await until(()=>!!frame.contentWindow.navigator.serviceWorker.controller);
   await sendResult('/release-disconnect');await loadPage('/project/index.html');
   await until(()=>frame.contentDocument.querySelectorAll('[role=tab]').length===8);
-  check('offlineNestedReload',frame.contentDocument.title==='Gold Watch 2.1');
+  check('offlineNestedReload',frame.contentDocument.title==='Gold Watch 2.1.1');
   check('offlinePersistedRates',frame.contentDocument.getElementById('retailWeight').value==='10');frame.contentDocument.getElementById('tab-overview').click();await until(()=>frame.contentDocument.getElementById('dailyRates').textContent.includes('12,024'));check('offlineBenchmark',true);
   frame.remove();
   selectTab('forecast');
@@ -197,7 +206,7 @@ const server=http.createServer(async(req,res)=>{
   if(!["index.html","manifest.json","sw.js","css/style.css","js/app.js","js/buying.mjs","assets/icon-192.png","assets/icon-512.png","assets/icon.svg","js/intelligence.mjs","js/intraday.mjs","js/layout.mjs","js/prediction.js","tests/intraday-checks.mjs"].includes(name)){res.writeHead(404).end();return}
   let content=fs.readFileSync(name);
   if(name==='index.html')content=content.toString().replace('<script type="module"', '<script>('+setup.toString()+')()</script><script type="module"');
-  if(nested&&name==='sw.js'&&releaseMode==='legacy')content=content.toString().replace('gold-watch-shell-2.1-layout','gold-watch-shell-8');
+  if(nested&&name==='sw.js'&&releaseMode==='legacy')content=content.toString().replace('gold-watch-shell-2.1.1','gold-watch-shell-2.1-layout');
   if(!nested&&name==='js/app.js')content=content+'\nawait ('+browserChecks.toString()+")().catch(e=>sendResult('/error',{method:'POST',body:e.stack}));";
   res.setHeader('Content-Type',name.endsWith('js')?'text/javascript':name.endsWith('html')?'text/html':name.endsWith('css')?'text/css':name.endsWith('svg')?'image/svg+xml':name.endsWith('png')?'image/png':name.endsWith('json')?'application/manifest+json':'application/octet-stream');
   res.end(content);

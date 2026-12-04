@@ -1,4 +1,4 @@
-const CACHE = 'gold-watch-shell-2.1-layout';
+const CACHE = 'gold-watch-shell-2.1.1';
 const SHELL = ['./', './index.html', './css/style.css', './js/app.js', './js/prediction.js', './js/intraday.mjs', './tests/intraday-checks.mjs', './js/buying.mjs', './js/intelligence.mjs', './js/layout.mjs', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './manifest.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('gold-watch-shell-') && k !== CACHE).map(k => caches.delete(k))))));
