@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#14241e">
-<title>Gold Watch 2.1.1</title>
+<title>Gold Watch 2.2.0</title>
 <link rel="stylesheet" href="css/style.css">
 
 <body>
@@ -14,7 +14,7 @@
         <header>
             <div class="brand"><img src="assets/icon.svg" width="48" height="48" alt="">
                 <div><small>INDIAN GOLD MONITOR</small>
-                    <h1>Gold Watch <em>2.1.1</em></h1>
+                    <h1>Gold Watch <em>2.2.0</em></h1>
                 </div>
             </div>
             <div class="header-actions"><button id="theme" class="icon-button" aria-label="Switch theme"
@@ -88,8 +88,8 @@
                     </select> grams</label>
                 <p id="conversionBasis"></p>
 <section id="prices" class="grid"></section>
-                <p class="muted">Raw INR = USD/oz × USD/INR ÷ 31.1034768 × purity/24 × grams. Raw conversion excludes domestic premiums, tax and making charges. Benchmark is not a
-                    shop quote. Dates may differ.</p>
+                <p class="muted">Raw INR = USD/oz × USD/INR ÷ 31.1034768 × fineness × grams. Raw conversion excludes domestic premiums, tax and making charges. Benchmark is not a
+                    shop quote. Dates may differ.</p><section class="panel"><h3>Indian price formation</h3><div id="formation"></div></section>
             </div>
             <div data-section="history">
                 <section class="panel">
@@ -118,7 +118,7 @@
                     <div class="fields"><label>Chennai rate<input id="city" type="number" min="0" step="0.01"
                                 placeholder="Unknown"></label><label>Local shop rate<input id="shop" type="number"
                                 min="0" step="0.01" placeholder="Unknown"></label><label>Observation date<input
-                                id="observed" type="date"></label></div><button id="saveRetail">Save observed
+                                id="observed" type="date"></label></div><label>Observation source <input id="manual-source"></label><label>Locality <input id="manual-locality"></label><label>session <select id="manual-session"><option value="">Unknown</option><option>AM</option><option>PM</option></select></label><label>tax <select id="manual-tax"><option value="">Unknown</option><option>exclusive</option><option>inclusive</option></select></label><label>valuation <select id="manual-valuation"><option value="">Unknown</option><option>domestic bullion</option><option>retail jewellery</option></select></label><button id="saveRetail">Save observed
                         rates</button>
                     <p id="retailSaved" class="muted"></p>
                     <h3>Indian price history</h3><canvas id="indiaChart" aria-label="Indian benchmark history"></canvas>
@@ -247,7 +247,7 @@
             </details>
 
 </div>
-        <p class="muted">Gold Watch 2.1.1. Forecasts are experimental. Buying assistant uses observed rates
+        <p class="muted">Gold Watch 2.2.0. Forecasts are experimental. Buying assistant uses observed rates
             and user-defined thresholds. Data is provider-reported, not independently verified.</p>
     </main>
     <script type="module" src="js/app.js"></script>

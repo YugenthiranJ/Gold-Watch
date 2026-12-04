@@ -1,3 +1,7 @@
+## 2.2.0
+
+Added fine-gold conversion, illustrative market and customs scenarios, benchmark comparisons, jewellery estimates, sensitivity and daily attribution to Conversion.
+
 # Changelog
 
 ## 2.1.1 — Phase 8 hardening (unreleased)

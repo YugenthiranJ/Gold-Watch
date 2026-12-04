@@ -632,3 +632,7 @@ summary { cursor:pointer; font-weight:600; padding:.4rem 0 }
  .panel {padding:14px}
 }
 @media(prefers-reduced-motion:reduce){* {scroll-behavior:auto!important;transition:none!important}}
+
+#formation fieldset { min-width: 0; margin: .75rem 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap: .65rem; }
+#formation fieldset label { display: grid; gap: .25rem; }
+#formation .grid p { overflow-wrap: anywhere; }

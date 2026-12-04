@@ -1,5 +1,5 @@
-const CACHE = 'gold-watch-shell-2.1.1';
-const SHELL = ['./', './index.html', './css/style.css', './js/app.js', './js/prediction.js', './js/intraday.mjs', './tests/intraday-checks.mjs', './js/buying.mjs', './js/intelligence.mjs', './js/layout.mjs', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './manifest.json'];
+const CACHE = 'gold-watch-shell-2.2.0';
+const SHELL = ['./', './index.html', './css/style.css', './js/app.js', './js/prediction.js', './js/intraday.mjs', './tests/intraday-checks.mjs', './js/buying.mjs', './js/intelligence.mjs', './js/layout.mjs','./js/landed-cost.mjs','./js/formation-ui.mjs', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './manifest.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('gold-watch-shell-') && k !== CACHE).map(k => caches.delete(k))))));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== self.location.origin || !SHELL.some(p => new URL(p, self.registration.scope).pathname === u.pathname)) return; e.respondWith(fetch(e.request).catch(async () => { const c = await caches.open(CACHE); return await c.match(e.request, { ignoreSearch: true }) || Response.error() })); });

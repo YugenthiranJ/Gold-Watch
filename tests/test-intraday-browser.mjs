@@ -81,6 +81,11 @@ async function browserChecks(){
     }
     return 'pass';
   };
+  selectTab('conversion');
+  const weightField=$('formation').querySelector('[data-assumption="grams"]');
+  weightField.value='2.75';weightField.dispatchEvent(new Event('change'));
+  check('formationPersistence',JSON.parse(localStorage.getItem(key)).formation.grams==='2.75');
+  settings.formation.detailed=true;showFormation();
   const matrixResponse=await sendResult('/matrix');
   if(!matrixResponse.ok)throw Error(await matrixResponse.text());
   const responsive=await matrixResponse.json();
@@ -104,7 +109,7 @@ async function browserChecks(){
   check('branding',document.querySelector('.brand img').naturalWidth>0);
   check('sectionNesting',Object.keys(sections).every(id=>$('section-'+id).parentElement===$('dashboard')));
   const manifest=await (await sendResult('manifest.json')).json();
-  check('manifest',manifest.name==='Gold Watch 2.1.1'&&manifest.scope==='./'&&manifest.start_url==='./');
+  check('manifest',manifest.name==='Gold Watch 2.2.0'&&manifest.scope==='./'&&manifest.start_url==='./');
   for(const icon of manifest.icons){const im=new Image();im.src=icon.src;await im.decode();check(icon.src,im.naturalWidth+'x'+im.naturalHeight===icon.sizes)}
   const noRequests=window.fixtureFetchCount;for(const id of Object.keys(sections))selectTab(id);check('switchWithoutFetch',noRequests===window.fixtureFetchCount);
   selectTab('forecast');
@@ -137,9 +142,10 @@ async function browserChecks(){
   }
   await restore({...backup,presentation:{weight:1,purity:18}});
   check('backupRestore',settings.presentation.weight===1&&settings.presentation.purity===18);
-  const legacy={...backup};delete legacy.presentation;await restore(legacy);check('legacyBackup',settings.presentation.weight===1&&$('status').textContent.includes('imported'));
+  const legacy={...backup};delete legacy.presentation;delete legacy.formation;await restore(legacy);check("formationMigration",settings.formation.grams==="");check('legacyBackup',settings.presentation.weight===1&&$('status').textContent.includes('imported'));
   await restore({...backup,version:99});check('invalidBackup',$('status').textContent.includes('failed'));
   await restore(backup);
+  check('formationBackup',settings.formation.grams==='2.75');
   const frame=document.createElement('iframe');frame.hidden=true;
   async function loadPage(url){await new Promise(resolve=>{frame.onload=resolve;frame.src=url;document.body.append(frame)})}
   async function until(test){for(let i=0;i<120;i++){if(await test())return;await new Promise(r=>setTimeout(r,50))}throw Error('Release transition timed out '+test+' · '+JSON.stringify(await caches.keys()))}
@@ -147,17 +153,17 @@ async function browserChecks(){
   await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.1-layout'));
   await until(async()=>{const reg=await navigator.serviceWorker.getRegistration('/project/');return reg?.scope.endsWith('/project/')&&reg.active?.state==='activated'});await sendResult('/release-upgrade');
   const registration=await navigator.serviceWorker.getRegistration('/project/');await registration.update();
-  await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.1.1')&&(await caches.open('gold-watch-shell-2.1.1')).match('/project/index.html'));
+  await until(async()=> (await caches.keys()).includes('gold-watch-shell-2.2.0')&&(await caches.open('gold-watch-shell-2.2.0')).match('/project/index.html'));
   await loadPage('about:blank');
   await until(async()=>!(await caches.keys()).includes('gold-watch-shell-2.1-layout'));
   check('workerUpgrade',true);
-  const shell=await caches.open('gold-watch-shell-2.1.1');
+  const shell=await caches.open('gold-watch-shell-2.2.0');
   const cachedAssets=(await shell.keys()).filter(r=>new URL(r.url).pathname.startsWith('/project/'));
-  check('precacheAssets',['','index.html','css/style.css','js/app.js','js/prediction.js','js/intraday.mjs','tests/intraday-checks.mjs','js/buying.mjs','js/intelligence.mjs','js/layout.mjs','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','manifest.json'].every(asset=>cachedAssets.some(r=>new URL(r.url).pathname==='/project/'+asset))&&(await Promise.all(cachedAssets.map(r=>shell.match(r)))).every(response=>response.ok));
+  check('precacheAssets',['','index.html','css/style.css','js/app.js','js/prediction.js','js/intraday.mjs','tests/intraday-checks.mjs','js/buying.mjs','js/intelligence.mjs','js/layout.mjs','js/landed-cost.mjs','js/formation-ui.mjs','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','manifest.json'].every(asset=>cachedAssets.some(r=>new URL(r.url).pathname==='/project/'+asset))&&(await Promise.all(cachedAssets.map(r=>shell.match(r)))).every(response=>response.ok));
   await loadPage('/project/');await until(()=>!!frame.contentWindow.navigator.serviceWorker.controller);
   await sendResult('/release-disconnect');await loadPage('/project/index.html');
   await until(()=>frame.contentDocument.querySelectorAll('[role=tab]').length===8);
-  check('offlineNestedReload',frame.contentDocument.title==='Gold Watch 2.1.1');
+  check('offlineNestedReload',frame.contentDocument.title==='Gold Watch 2.2.0');
   check('offlinePersistedRates',frame.contentDocument.getElementById('retailWeight').value==='10');frame.contentDocument.getElementById('tab-overview').click();await until(()=>frame.contentDocument.getElementById('dailyRates').textContent.includes('12,024'));check('offlineBenchmark',true);
   frame.remove();
   selectTab('forecast');
@@ -187,6 +193,7 @@ const server=http.createServer(async(req,res)=>{
     for(const group of ['intradayChecks','dashboardChecks','buyingChecks','intelligenceChecks'])
       for(const [name,pass] of Object.entries(report[group]))assert.ok(pass,name);
     const outputs=Object.fromEntries(Object.entries(report.series).map(([k,v])=>[k,v.forecasts]));
+    assert.ok(report.formation.units && report.formation.comparison && report.formation.checks);
     const digest=createHash('sha256').update(JSON.stringify(outputs)).digest('hex');
     assert.equal(digest,'e0439076f7f7bb64aacb61547cc3022ebe06915c10d0f5a7e15b792a493dd383','Phase 8 outputs changed');
     report.fixture.numericalRegression={status:'pass',sha256:digest,series:14,horizons:56};
@@ -203,10 +210,10 @@ const server=http.createServer(async(req,res)=>{
   if(nested&&releaseMode==='offline'){req.socket.destroy();return}
   const asset=nested?req.url.slice(9):req.url.slice(1);
   const name=asset||'index.html';
-  if(!["index.html","manifest.json","sw.js","css/style.css","js/app.js","js/buying.mjs","assets/icon-192.png","assets/icon-512.png","assets/icon.svg","js/intelligence.mjs","js/intraday.mjs","js/layout.mjs","js/prediction.js","tests/intraday-checks.mjs"].includes(name)){res.writeHead(404).end();return}
+  if(!["index.html","manifest.json","sw.js","css/style.css","js/app.js","js/buying.mjs","assets/icon-192.png","assets/icon-512.png","assets/icon.svg","js/intelligence.mjs","js/intraday.mjs","js/layout.mjs","js/landed-cost.mjs","js/formation-ui.mjs","js/prediction.js","tests/intraday-checks.mjs"].includes(name)){res.writeHead(404).end();return}
   let content=fs.readFileSync(name);
   if(name==='index.html')content=content.toString().replace('<script type="module"', '<script>('+setup.toString()+')()</script><script type="module"');
-  if(nested&&name==='sw.js'&&releaseMode==='legacy')content=content.toString().replace('gold-watch-shell-2.1.1','gold-watch-shell-2.1-layout');
+  if(nested&&name==='sw.js'&&releaseMode==='legacy')content=content.toString().replace('gold-watch-shell-2.2.0','gold-watch-shell-2.1-layout');
   if(!nested&&name==='js/app.js')content=content+'\nawait ('+browserChecks.toString()+")().catch(e=>sendResult('/error',{method:'POST',body:e.stack}));";
   res.setHeader('Content-Type',name.endsWith('js')?'text/javascript':name.endsWith('html')?'text/html':name.endsWith('css')?'text/css':name.endsWith('svg')?'image/svg+xml':name.endsWith('png')?'image/png':name.endsWith('json')?'application/manifest+json':'application/octet-stream');
   res.end(content);
